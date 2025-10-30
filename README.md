@@ -52,48 +52,56 @@ This project is built as a sequential pipeline. The output of each stage is the 
 *   This final translation is compared against a rule-based reference ("The doctor checks the symptom.") using BERTScore and METEOR, with penalties applied based on the SOV classification accuracy.
 
 ## Repository Structure
-.
-├── config.py                   # Central config file for all paths and parameters
-├── requirements.txt            # All Python dependencies
-├── .gitignore
-├── README.md                   # This file
+/ASL-Translation-Thesis/
 │
-├── data/
-│   └── processed/              # (Ignored) Output for features and datasets
-│       ├── i3d_features.pkl
-│       ├── sov_feature_dataset.pkl
-│       └── train_templates_multi.pkl
+├── data/                 # Processed data outputs
+│   ├── processed/
+│   │   ├── i3d_features.pkl
+│   │   ├── sov_feature_dataset.pkl
+│   │   └── train_templates_multi.pkl
+│   └── raw/              # Placeholder for raw data files like T5 training CSV
+│       └── asl_medical_sentences_comprehensive.csv
 │
-├── models/
-│   └── t5_model/               # (Ignored) Output for the fine-tuned T5 model
+├── docs/                 # Project documentation files
+│   ├── PIPELINE_ARCHITECTURE_VISUAL_SUMMARY.md
+│   ├── COMPLETE_TECHNICAL_DOCUMENTATION.txt
+│   └── ...
 │
-├── notebooks/                  # Analysis and visualization of results
-│   ├── 1_analyze_object_bottleneck.ipynb
-│   ├── 2_analyze_multitemplate_impact.ipynb
-│   ├── 3_analyze_sov_errors.ipynb
-│   ├── 4_analyze_translation_errors.ipynb
-│   ├── 5_visualize_cross_split_performance.ipynb
-│   └── 6_qualitative_examples.ipynb
+├── models/               # Pre-trained and fine-tuned models
+│   ├── i3d_weights/
+│   │   └── rgb_charades.pt
+│   └── t5_model/
+│       └── (fine-tuned T5 files...)
 │
-├── results/                    # (Ignored) Output for evaluation metrics (JSON/PKL)
+├── notebooks/            # Jupyter notebooks for analysis & visualization
+│   └── ...
 │
-├── scripts/                    # Runnable scripts for the pipeline
-│   ├── train_i3d_features.py       # (Step 1)
-│   ├── train_t5_translator.py      # (Step 2)
-│   ├── create_multi_templates.py   # (Step 3)
-│   ├── create_sov_feature_dataset.py # (Step 4)
-│   ├── evaluate_word_dtw.py        # (Step 5a)
-│   ├── evaluate_sov_dtw.py         # (Step 5b)
-│   ├── evaluate_sov_translation.py # (Step 5c)
-│   └── run_pipeline.py             # Runs steps 3-5
+├── src/                  # Core Python source code (reusable logic)
+│   ├── __init__.py
+│   ├── data_processing.py
+│   ├── feature_extraction.py
+│   ├── alignment.py
+│   ├── translation.py
+│   ├── pytorch_i3d.py
+│   └── utils.py
 │
-└── src/                        # Core Python source code
-    ├── alignment.py                # DTW, DBA, K-Means, and classifier logic
-    ├── data_processing.py          # Video loading and SOV dataset logic
-    ├── feature_extraction.py       # I3D feature extractor class
-    ├── pytorch_i3d.py              # PyTorch definition of the I3D model
-    ├── translation.py              # T5 translator class, dataset, and eval logic
-    └── utils.py                    # Helper functions (e.g., find_video)
+├── scripts/              # Runnable Python scripts for pipeline steps
+│   ├── train_i3d_features.py
+│   ├── create_multi_templates.py
+│   ├── create_sov_feature_dataset.py
+│   ├── train_t5_translator.py
+│   ├── evaluate_word_dtw.py
+│   ├── evaluate_sov_dtw.py
+│   └── evaluate_sov_translation.py
+│
+├── results/              # Output JSON/PKL files from evaluations
+│   └── ...
+│
+├── .gitignore            # Git ignore file
+├── config.py             # Central configuration for paths and parameters
+├── requirements.txt      # Python dependencies
+├── LICENSE               # Project license (e.g., MIT)
+└── README.md             # This file
 
 ## How to Run
 
