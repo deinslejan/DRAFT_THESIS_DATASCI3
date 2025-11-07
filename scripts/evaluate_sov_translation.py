@@ -5,7 +5,7 @@ import os
 import pickle
 import json
 import argparse
-import config
+import config_exp2 as config  # CHANGED: Import config_exp2
 
 # Import our T5 logic from src/
 from src.translation import T5Translator, evaluate_sov_translation
@@ -25,19 +25,21 @@ def main():
         splits_to_eval = ['train', 'val', 'test']
     
     print("="*80)
-    print("SOV TRANSLATION EVALUATION SCRIPT")
+    print("SOV TRANSLATION EVALUATION SCRIPT (EXPERIMENT 2)") # CHANGED: Title
     print(f"Splits: {', '.join(splits_to_eval)}")
     print("="*80)
     
     # 1. Load DTW evaluation results
+    # CHANGED: Use new config variables
     if splits_to_eval == ['test']:
-        dtw_results_path = os.path.join(config.RESULTS_DIR, 'sov_dtw_evaluation_test_full.pkl')
+        dtw_results_path = config.SOV_DTW_EVAL_TEST_PKL
     else:
-        dtw_results_path = os.path.join(config.RESULTS_DIR, 'sov_dtw_evaluation_full.pkl')
+        dtw_results_path = config.SOV_DTW_EVAL_PKL
     
     if not os.path.exists(dtw_results_path):
         print(f"\n[ERROR] DTW results not found: {dtw_results_path}")
-        print("Please run `python -m scripts.evaluate_sov_dtw` first.")
+        # CHANGED: Updated error message
+        print("Please run `python -m scripts.evaluate_sov_dtw` (using config_exp2) first.")
         return
         
     print(f"Loading DTW results from: {dtw_results_path}")
@@ -45,6 +47,7 @@ def main():
         dtw_results = pickle.load(f)
     
     # 2. Initialize T5 translator
+    # (This path is correct, as we re-use the same T5 model)
     t5_model_path = config.T5_MODEL_OUTPUT_DIR
     if not os.path.exists(t5_model_path):
         print(f"\n[ERROR] T5 model not found at {t5_model_path}")
@@ -62,12 +65,13 @@ def main():
     )
     
     # 4. Save results
+    # CHANGED: Use new config variables
     if splits_to_eval == ['test']:
-        json_path = os.path.join(config.RESULTS_DIR, 'sov_translation_evaluation_test.json')
-        pkl_path = os.path.join(config.RESULTS_DIR, 'sov_translation_evaluation_test_full.pkl')
+        json_path = config.SOV_TRANS_EVAL_TEST_JSON
+        pkl_path = config.SOV_TRANS_EVAL_TEST_PKL
     else:
-        json_path = os.path.join(config.RESULTS_DIR, 'sov_translation_evaluation.json')
-        pkl_path = os.path.join(config.RESULTS_DIR, 'sov_translation_evaluation_full.pkl')
+        json_path = config.SOV_TRANS_EVAL_JSON
+        pkl_path = config.SOV_TRANS_EVAL_PKL
 
     os.makedirs(config.RESULTS_DIR, exist_ok=True)
     

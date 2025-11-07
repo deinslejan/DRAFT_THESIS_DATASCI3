@@ -5,20 +5,21 @@ Imports the WordDTWClassifier from src/alignment.py
 import pickle
 import json
 import os
-import config  # Import our root config file
+import config_exp2 as config  # CHANGED: Import config_exp2
 
 # Import our new, consolidated alignment logic
 from src.alignment import WordDTWClassifier
 
 def load_data():
-    """Loads the I3D features and dataset JSON."""
+    """Loads the features and dataset JSON."""
     features_path = config.FEATURES_OUTPUT_FILE
     dataset_path = config.DATASET_JSON
     
     # Check if features exist
     if not os.path.exists(features_path):
         print(f"\n[ERROR] Features file not found: {features_path}")
-        print("Please run `python -m scripts.train_i3d_features` first.")
+        # CHANGED: Updated error message
+        print("Please run `python -m scripts.create_prealigned_features` first.")
         return None, None
     
     # Check if dataset JSON exists
@@ -39,7 +40,7 @@ def load_data():
 def main():
     """Main evaluation function"""
     print("="*80)
-    print("STARTING: WORD-LEVEL DTW EVALUATION")
+    print("STARTING: WORD-LEVEL DTW EVALUATION (EXPERIMENT 2)") # CHANGED: Title
     print("="*80)
     
     # 1. Load data
@@ -48,15 +49,13 @@ def main():
         return
 
     # 2. Find templates file
-    # (Using the improved filenames from our last step)
-    templates_multi_path = config.TRAIN_TEMPLATES_FILE.replace('.pkl', '_multi.pkl')
+    # CHANGED: Simplified path logic per your request
+    templates_path = config.TRAIN_TEMPLATES_FILE
     
-    if os.path.exists(templates_multi_path):
-        templates_path = templates_multi_path
-        output_suffix = "_multi"
-    else:
-        print(f"\n[ERROR] Multi-templates not found at {templates_multi_path}")
-        print("Please run `python -m scripts.create_multi_templates` first.")
+    # CHANGED: Simplified check per your request
+    if not os.path.exists(templates_path):
+        print(f"\n[ERROR] Multi-templates not found at {templates_path}")
+        print("Please run `python -m scripts.create_multi_templates` first (using config_exp2).")
         return
     
     # 3. Initialize classifier
@@ -70,18 +69,19 @@ def main():
             all_results[split] = split_results
     
     # 5. Save results
-    output_path = config.EVALUATION_RESULTS_FILE.replace('.json', f'_word_dtw{output_suffix}.json')
+    output_path = config.EVALUATION_RESULTS_FILE # CHANGED: Simplified output path
     print(f"\n[OK] Results saved to: {output_path}")
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
     with open(output_path, 'w') as f:
         json.dump(all_results, f, indent=2)
     
     print("\n" + "="*80)
-    print("EVALUATION COMPLETE - ALL SPLITS")
+    print("EVALUATION COMPLETE - ALL SPLITS (EXPERIMENT 2)") # CHANGED: Title
     print("="*80)
     print(f"\nFinal Metrics Summary:")
     for split, results in all_results.items():
         print(f"\n{split.upper()}:")
+        # Fixed spacing
         print(f"  Top-1 Accuracy: {results['accuracies']['top_1']:.2f}%")
         print(f"  Macro F1:       {results['metrics']['f1_macro']:.4f}")
     print("="*80)

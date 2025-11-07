@@ -5,7 +5,7 @@ import pickle
 import json
 import os
 import numpy as np # Needed for the JSON encoder
-import config
+import config_exp2 as config # CHANGED for Experiment 2
 
 # Import our new data processing logic
 from src.data_processing import (
@@ -20,7 +20,7 @@ def load_data():
     
     if not os.path.exists(features_path):
         print(f"\n[ERROR] Features file not found: {features_path}")
-        print("Please run `python -m scripts.train_i3d_features` first.")
+        print("Please run `python -m scripts.create_prealigned_features` first.")
         return None, None
     
     if not os.path.exists(dataset_path):
@@ -51,7 +51,7 @@ class NumpyEncoder(json.JSONEncoder):
 def main():
     """Main execution function"""
     print("="*80)
-    print("STARTING: SOV FEATURE DATASET CREATION")
+    print("STARTING: SOV FEATURE DATASET CREATION (EXPERIMENT 2)") # Title updated
     print("="*80)
     
     # 1. Load data
@@ -74,7 +74,7 @@ def main():
     )
     
     # 4. Save pickle dataset (with features)
-    output_path = os.path.join(config.PROCESSED_DATA_DIR, 'sov_feature_dataset.pkl')
+    output_path = config.SOV_FEATURE_DATASET_PKL
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
     
     with open(output_path, 'wb') as f:
@@ -83,7 +83,13 @@ def main():
     print(f"\n[OK] SOV feature dataset saved to: {output_path}")
     
     # 5. Save JSON version (human-readable, without features)
-    json_output_path = os.path.join(config.RESULTS_DIR, 'sov_feature_dataset_summary.json')
+    json_output_path = config.SOV_FEATURE_DATASET_JSON
+    
+    # --- THIS IS THE FIX ---
+    # Create the directory if it doesn't exist before writing the file
+    os.makedirs(os.path.dirname(json_output_path), exist_ok=True)
+    # --- END FIX ---
+
     json_data = {
         'metadata': sov_dataset['metadata'],
         'combinations': {

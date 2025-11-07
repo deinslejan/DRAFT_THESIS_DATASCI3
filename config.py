@@ -13,10 +13,10 @@ BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 
 # --- Input Data ---
 # Absolute paths to your external data
-DATA_BASE_DIR = 'd:/ASL' # Use the original base directory for your data
+DATA_BASE_DIR = 'D:/ASL' # Use the original base directory for your data
 VIDEO_DIRS = [
-    os.path.join(DATA_BASE_DIR, 'NOUNS', 'ALL'),
-    os.path.join(DATA_BASE_DIR, 'VERBS', 'ALL')
+    os.path.join(DATA_BASE_DIR, 'NOUNS'),
+    os.path.join(DATA_BASE_DIR, 'VERBS')
 ]
 DATASET_JSON = os.path.join(DATA_BASE_DIR, 'dataset.json')
 T5_TRAINING_DATA_PATH = os.path.join(DATA_BASE_DIR, 'asl_medical_sentences_comprehensive.csv')

@@ -15,7 +15,7 @@ project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 if project_root not in sys.path:
     sys.path.insert(0, project_root)
 
-import config # Now we can import config
+import config_exp2 as config # Now we can import config
 
 def run_script(script_name, args=None):
     """Runs a script using python -m and checks for errors."""

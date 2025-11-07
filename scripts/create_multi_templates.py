@@ -3,7 +3,7 @@ Script to create multi-templates (K-Means + DBA) for DTW classification.
 """
 import pickle
 import json
-import config  # Import our root config file
+import config_exp2 as config  # Import our root config file
 from src.alignment import create_multi_templates # Import our new logic
 
 def load_data():
@@ -42,7 +42,7 @@ def main():
     )
     
     # 3. Save multi-templates
-    output_path = config.TRAIN_TEMPLATES_FILE.replace('.pkl', '_multi.pkl')
+    output_path = config.TRAIN_TEMPLATES_FILE
     print(f"\n[OK] Saving multi-templates to: {output_path}")
     with open(output_path, 'wb') as f:
         pickle.dump(multi_templates, f)
